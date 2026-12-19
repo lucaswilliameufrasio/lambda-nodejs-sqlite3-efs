@@ -1,0 +1,5 @@
+allowBuilds:
+  # Native SQLite binding: the API and the Lambda need its compiled addon.
+  better-sqlite3: true
+  # Only verifies the platform binary, which pnpm installs as an optional dependency.
+  esbuild: false

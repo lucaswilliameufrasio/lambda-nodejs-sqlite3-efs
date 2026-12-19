@@ -46,7 +46,7 @@ const region = getRegion();
 const endpoint = process.env["AWS_ENDPOINT_URL"] || undefined;
 
 if (!existsSync("lambda.zip")) {
-  console.error("lambda.zip not found. Run `nub run build && nub run package` first.");
+  console.error("lambda.zip not found. Run `pnpm run build && pnpm run package` first.");
   process.exit(1);
 }
 

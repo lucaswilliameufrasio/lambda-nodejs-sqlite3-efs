@@ -5,7 +5,7 @@ import { stripNodeModules } from "./strip-modules.mjs";
 const useDocker = process.argv.includes("--docker") || process.env["BUILD_IN_DOCKER"] === "true";
 
 if (!existsSync("dist/index.js")) {
-  throw new Error("Build output not found. Run `nub run build` first.");
+  throw new Error("Build output not found. Run `pnpm run build` first.");
 }
 
 if (existsSync("lambda.zip")) {
@@ -42,17 +42,18 @@ if (useDocker) {
   cpSync("dist/index.js", "staging/dist/index.js");
   cpSync("run.sh", "staging/run.sh");
   cpSync("package.json", "staging/package.json");
-  if (existsSync("package-lock.json")) {
-    cpSync("package-lock.json", "staging/package-lock.json");
-  }
+  cpSync("pnpm-lock.yaml", "staging/pnpm-lock.yaml");
+  cpSync("pnpm-workspace.yaml", "staging/pnpm-workspace.yaml");
 
+  // A flat node_modules: the zip must not depend on pnpm's symlinked layout.
   execSync(
-    "npm install --omit=dev --no-audit --no-fund --prefix staging 2>&1",
+    "pnpm install --prod --frozen-lockfile --config.node-linker=hoisted --dir staging 2>&1",
     { stdio: "inherit" },
   );
 
   rmSync("staging/package.json");
-  rmSync("staging/package-lock.json", { force: true });
+  rmSync("staging/pnpm-lock.yaml");
+  rmSync("staging/pnpm-workspace.yaml");
 
   stripNodeModules("staging/node_modules");
 

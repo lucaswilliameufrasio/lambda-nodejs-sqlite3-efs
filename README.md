@@ -26,7 +26,7 @@ HTTP GET /users -> read SQLite on EFS directly -> return results
 ## Prerequisites
 
 - [OpenTofu](https://opentofu.org/docs/intro/install/) >= 1.8
-- [nub](https://nubjs.com) >= 0.2 (`npm install -g @nubjs/nub`)
+- [pnpm](https://pnpm.io) 12 (the exact version is pinned in `packageManager`; `corepack enable` or `npm install -g pnpm@12.30.1`)
 - [Docker](https://docker.com) (for Linux arm64 native packaging)
 - [AWS CLI](https://aws.amazon.com/cli/) (for live AWS smoke tests)
 
@@ -38,19 +38,19 @@ Optional:
 ### 1. Install dependencies
 
 ```bash
-nub install
+pnpm install
 ```
 
 ### 2. Build the app
 
 ```bash
-nub run build
+pnpm run build
 ```
 
 ### 3. Run tests
 
 ```bash
-nub run test
+pnpm run test
 ```
 
 ### 4. Package the Lambda artifact
@@ -58,13 +58,13 @@ nub run test
 For local testing (macOS binaries, dev only):
 
 ```bash
-nub run package
+pnpm run package
 ```
 
 For Linux arm64 (production Lambda):
 
 ```bash
-nub run package -- --docker
+pnpm run package -- --docker
 ```
 
 ### 5. Provision infrastructure
@@ -72,7 +72,7 @@ nub run package -- --docker
 First time:
 
 ```bash
-nub run infra:apply
+pnpm run infra:apply
 ```
 
 This creates:
@@ -86,7 +86,7 @@ This creates:
 
 ```bash
 export LAMBDA_FUNCTION_NAME=lambda-nodejs-sqlite3-efs-api
-nub run deploy
+pnpm run deploy
 ```
 
 This only updates the Lambda code — no infra changes.
@@ -122,7 +122,7 @@ tofu -chdir=terraform init -backend=false
 tofu -chdir=terraform plan
 
 # Run deploy script against Floci
-nub run deploy
+pnpm run deploy
 ```
 
 Floci can validate the Lambda creation, SQS event source mapping, and code update flow.
@@ -133,19 +133,19 @@ It does not support Lambda layers or EFS — final smoke tests require real AWS.
 ### Unit tests
 
 ```bash
-nub run test:unit
+pnpm run test:unit
 ```
 
 ### Integration tests
 
 ```bash
-nub run test:integration
+pnpm run test:integration
 ```
 
 ### All tests
 
 ```bash
-nub run test
+pnpm run test
 ```
 
 Tests use in-memory SQLite databases and Fastify's `inject` for HTTP simulation.
@@ -237,7 +237,7 @@ Infrastructure previously managed by `serverless.yml` is now fully owned by Open
 The project includes a GitHub Actions workflow to run local benchmarks with k6:
 
 ```bash
-nub run bench:k6
+pnpm run bench:k6
 ```
 
 The workflow:
