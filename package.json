@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "description": "Fastify + SQLite on EFS with SQS write serialization via Lambda Web Adapter",
   "type": "module",
-  "packageManager": "@nubjs/nub@0.2.9",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "vitest run",
@@ -13,7 +13,7 @@
     "deploy": "node scripts/deploy.mjs",
     "infra:plan": "tofu -chdir=terraform plan",
     "infra:apply": "tofu -chdir=terraform apply",
-    "start": "nub src/index.ts",
+    "start": "tsx src/index.ts",
     "bench:k6": "k6 run benchmarks/k6/mixed.js"
   },
   "dependencies": {
@@ -26,6 +26,7 @@
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "^22.0.0",
     "esbuild": "^0.28.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.0",
     "vitest": "^4.0.0"
   }

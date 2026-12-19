@@ -22,21 +22,19 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup Nub
-        uses: nubjs/setup-nub@47e5e7393d50f4e9544ddaf756aa277972afba2d # v0.4.0
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - name: Cache node_modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          path: node_modules
-          key: ${{ runner.os }}-nub-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-nub-
+          node-version: 24
+          cache: pnpm
 
       - name: Install dependencies
-        run: nub install
+        run: pnpm install --frozen-lockfile
 
       - name: Start Floci
         run: docker compose -f docker-compose.floci.yml up -d
@@ -69,7 +67,7 @@ jobs:
           AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID" \
           AWS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY" \
           AWS_DEFAULT_REGION="$AWS_DEFAULT_REGION" \
-          nub src/index.ts > app.log 2>&1 &
+          pnpm exec tsx src/index.ts > app.log 2>&1 &
           echo $! > app.pid
 
       - name: Wait for readiness
